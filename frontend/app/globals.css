@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+@import "tailwindcss";
+
+
+:root {
+  --sage: #7a9e7e;
+  --sage-light: #a8c5ac;
+  --sage-dark: #4f7253;
+  --cream: #f7f3ed;
+  --cream-dark: #ede7dc;
+  --warm-brown: #8b6f47;
+  --warm-brown-light: #c4a882;
+  --charcoal: #2d2d2d;
+  --charcoal-light: #4a4a4a;
+  --muted: #9a9a8e;
+  --white: #ffffff;
+  --error: #c0392b;
+  --success: #27ae60;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--cream);
+  color: var(--charcoal);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5 { font-family: 'Playfair Display', serif; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream-dark); }
+::-webkit-scrollbar-thumb { background: var(--sage-light); border-radius: 3px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.fade-up { animation: fadeUp 0.6s ease forwards; }
+.fade-in { animation: fadeIn 0.4s ease forwards; }
+
+/* Shared auth UI */
+.input-field {
+  width: 100%;
+  display: block;
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  padding-right: 1rem; /* can be overridden inline (e.g. password visibility) */
+  border: 1.5px solid var(--cream-dark);
+  border-radius: 12px;
+  background: white;
+  color: var(--charcoal);
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.input-field::placeholder {
+  color: var(--muted);
+}
+
+.input-field:focus {
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px rgba(122, 158, 126, 0.18);
+}
+
+.input-field:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, var(--sage) 0%, var(--sage-dark) 100%);
+  color: white;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: transform 0.05s ease, box-shadow 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+  box-shadow: 0 10px 24px rgba(79, 114, 83, 0.18);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 14px 30px rgba(79, 114, 83, 0.22);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-outline {
+  background: white;
+  border: 1.5px solid var(--cream-dark);
+  color: var(--charcoal);
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-outline:hover {
+  background: var(--cream-dark);
+  border-color: var(--sage);
+  color: var(--sage-dark);
+}
+
+.btn-outline:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Ensure CSS variables are defined (the file previously used `:root`) */
+:root {
+  --sage: #7a9e7e;
+  --sage-light: #a8c5ac;
+  --sage-dark: #4f7253;
+  --cream: #f7f3ed;
+  --cream-dark: #ede7dc;
+  --warm-brown: #8b6f47;
+  --warm-brown-light: #c4a882;
+  --charcoal: #2d2d2d;
+  --charcoal-light: #4a4a4a;
+  --muted: #9a9a8e;
+  --white: #ffffff;
+  --error: #c0392b;
+  --success: #27ae60;
+}
